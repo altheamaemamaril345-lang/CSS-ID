@@ -1,0 +1,241 @@
+/* Dark Mario Theme */
+body {
+    font-family: 'Press Start 2P', cursive;
+    background-color: #e59999;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+.dark-mario-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #a5a2d7, #deb1b1);
+    z-index: -2;
+}
+
+.shadow-clouds {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.shadow-cloud {
+    position: absolute;
+    width: 100px;
+    height: 50px;
+    background: rgba(84, 155, 134, 0.1);
+    border-radius: 50%;
+    animation: float 20s infinite linear;
+}
+
+@keyframes float {
+    from { transform: translateX(-100px); }
+    to { transform: translateX(100vw); }
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 200px;
+    background-color: #7a74e3;
+    color: #fff;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(46, 123, 186, 0.5);
+    z-index: 1000;
+}
+
+.sidebar a {
+    display: block;
+    color: #e55587;
+    text-decoration: none;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #b51e73;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.sidebar a:hover {
+    background-color: #d45151;
+}
+
+#score-display {
+    margin-top: 20px;
+    font-size: 12px;
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 220px;
+    padding: 20px;
+}
+
+/* Sections */
+.section {
+    display: none; /* Hidden by default */
+}
+
+.section.active {
+    display: block; /* Shown when active */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.dark-mario-title {
+    color: #cf1996;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.dark-mario-text {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.dark-mario-list {
+    list-style: none;
+    padding: 0;
+}
+
+.dark-mario-list li {
+    background: #d79984;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+/* Search Bar */
+.search-bar {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.dark-mario-input {
+    padding: 10px;
+    border: 2px solid #ffd700;
+    background: #8fbfdf;
+    color: #fff;
+    font-family: 'Press Start 2P', cursive;
+    margin-right: 10px;
+}
+
+.dark-mario-button {
+    padding: 10px 20px;
+    background: #e8b2b2;
+    color: #19f3f7;
+    border: 2px solid #ffd700;
+    cursor: pointer;
+    font-family: 'Press Start 2P', cursive;
+}
+
+.dark-mario-button:hover {
+    background: #5dcd67;
+}
+
+/* Tools Grid */
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.tool-card {
+    background: #d56cb0;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.tool-card:hover {
+    transform: scale(1.05);
+}
+
+.tool-card.jump {
+    animation: jump 1s;
+}
+
+@keyframes jump {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.tool-card iframe {
+    width: 100%;
+    height: 200px;
+    border: none;
+}
+
+/* Quiz */
+.quiz-question {
+    margin-bottom: 20px;
+}
+
+.answers {
+    list-style: none;
+    padding: 0;
+}
+
+.answers li {
+    margin: 10px 0;
+}
+
+/* Hangman */
+#hangman-canvas {
+    border: 1px solid #5d8bc5;
+    background-color: #000000;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Modals */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(102, 102, 210, 0.8);
+}
+
+.modal-content {
+    background-color: #50d5d5;
+    color: #e6259c;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #a38a36;
+    width: 80%;
+    max-width: 400px;
+    font-family: 'Press Start 2P', cursive;
+}
+
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-content label {
+    margin-bottom: 10px;
+}
+
+.modal-content input {
+    padding: 5px;
+    margin-bottom: 10px;
+}

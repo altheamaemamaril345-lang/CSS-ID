@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Mario NC2 Quest</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        /* Added styles to position the header in the upper right */
+        .header {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 1000;
+            background-color: rgba(220, 48, 220, 0.8); /* Optional: semi-transparent background for visibility */
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .user-info {
+            color: white; /* Assuming dark theme, adjust as needed */
+        }
+        /* Ensure main content doesn't overlap */
+        .main-content {
+            margin-top: 60px; /* Adjust based on header height */
+        }
+        /* Styling for the Logout button to make it look nicer */
+        .logout-button {
+            background-color: #ff0000; /* Red background for a "danger" feel */
+            color: white;
+            border: 2px solid #cc0000; /* Darker red border */
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-family: 'Press Start 2P', cursive; /* Matching the theme font */
+            font-size: 12px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth hover effects */
+        }
+        .logout-button:hover {
+            background-color: #1b00cc; /* Darker red on hover */
+            transform: scale(1.05); /* Slight zoom effect */
+        }
+        .logout-button:active {
+            transform: scale(0.95); /* Pressed effect */
+        }
+    </style>
+</head>
+<body>
+    <div class="dark-mario-bg"></div>
+    <div class="shadow-clouds"></div>
+    
+    <!-- Header for User Info -->
+    <header class="header">
+        <div id="user-info" class="user-info" style="display: none;">
+            <span id="display-name"></span> | <span id="display-strand"></span> | <span id="display-grade"></span> | <span id="display-section"></span>
+            <button onclick="logout()" class="logout-button">Logout</button>
+        </div>
+    </header>
+    
+    <!-- Vertical Sidebar Navigation -->
+    <div class="sidebar">
+        <a href="#" onclick="showSection('home')">Home</a>
+        <a href="#" onclick="showSection('reference')">Reference</a>
+        <a href="#" onclick="showSection('about')">About</a>
+        <a href="#" onclick="showSection('contact')">Contact</a>
+        <a href="#" onclick="showSection('quiz')">Quiz</a>
+        <a href="#" onclick="showSection('hangman')">Hangman</a>
+        <a href="#" onclick="showSection('lesson')">Lesson</a>
+        <a href="#" onclick="showSection('history')">History</a>
+        <div id="score-display">Score: Quiz: 0/20 
+    </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section">
+            <div class="container">
+                <h2 class="dark-mario-title">Shadow Power-Up Arsenal</h2>
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search lessons..." class="dark-mario-input">
+                    <button onclick="searchLessons()" class="dark-mario-button">Search</button>
+                </div>
+                <div class="tools-grid" id="tools-grid">
+                    <div class="tool-card" onclick="jumpTool(this)" data-name="monitor">
+                        <h3>Monitor</h3>
+                        <iframe src="https://www.youtube-nocookie.com/embed/uyLDA9QT8EY?si=uyKneaniST7orb88&amp;start=120" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="tool-card" onclick="jumpTool(this)" data-name="keyboard">
+                        <h3>Keyboard</h3>
+                        <p>Shadow typing fury!</p>
+                        <iframe src="https://www.youtube-nocookie.com/embed/_R6M0vBxLac?si=WW0MyML8nfpE2qZ9&amp;start=5" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="tool-card" onclick="jumpTool(this)" data-name="mouse">
+                        <h3>Mouse</h3>
+                        <iframe src="https://www.youtube-nocookie.com/embed/SAaESb4wTCM?si=nx5CjRUbFpCgvnvT&amp;start=26" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="tool-card" onclick="jumpTool(this)" data-name="printer">
+                        <h3>Printer</h3>
+                        <iframe src="https://www.youtube-nocookie.com/embed/JEVurb1uVFA?si=xitQGmVvsQGl4FsV&amp;start=20" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="tool-card" onclick="jumpTool(this)" data-name="thermalpaste">
+                        <h3>Thermal Paste Applicator</h3>
+                        <iframe src="https://www.youtube-nocookie.com/embed/Sog0M9OrlME?si=6K0GV05Bl2ktfLfV&amp;start=20" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="tool-card" onclick="jumpTool(this)" data-name="cmos">
+                        <h3>CMOS Battery Tester</h3>
+                        <iframe src="https://www.youtube-nocookie.com/embed/GMTYbejk47Y?si=HTPPVuzkViEnzg8x&amp;start=20" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="tool-card" onclick="jumpTool(this)" data-name="crimping">
+                        <h3>Crimping Tool</h3>
+                        <iframe src="https://www.youtube-nocookie.com/embed/8IpFQXzCR9U?si=j93ERvJXD-kG3RU9&amp;start=4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reference Section -->
+        <section id="reference" class="section">
+            <div class="container">
+                <h2 class="dark-mario-title">Forbidden Scrolls (APA Style)</h2>
+                <ul class="dark-mario-list">
+                    <li>Author. (Year). Title. Publisher. DOI or URL.</li>
+                    <li>Example: Smith, J. (2020). Computer Lab Tools. Tech Press. https://example.com</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <h2 class="dark-mario-title">About the Quest</h2>
+                <p class="dark-mario-text">This website was built to help NC2 CSS students master advanced computer lab tools through interactive lessons, videos, and quizzes. In a world full of digital challenges, we aim to empower learners with knowledge in a fun, gaming-inspired environment. Join the dark quest to conquer the shadows of technology!</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <h2 class="dark-mario-title">Contact the Shadows</h2>
+                <p class="dark-mario-text">Telephone: +1-234-567-8900</p>
+                <p class="dark-mario-text">Published: 2026, in General Flaviano Yengko Senior High School.</p>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="section active">
+            <div class="container">
+                <h2 class="dark-mario-title">Dark Dungeon Quiz (20 levels)</h2>
+                <div id="quiz-container">
+                    <div class="quiz-question">
+                        <h3 id="question-text">Question will load here</h3>
+                        <ul class="answers">
+                            <li><input type="radio" name="answer" id="a" class="answer" value="0"><label for="a" id="a_text">Answer A</label></li>
+                            <li><input type="radio" name="answer" id="b" class="answer" value="1"><label for="b" id="b_text">Answer B</label></li>
+                            <li><input type="radio" name="answer" id="c" class="answer" value="2"><label for="c" id="c_text">Answer C</label></li>
+                            <li><input type="radio" name="answer" id="d" class="answer" value="3"><label for="d" id="d_text">Answer D</label></li>
+                        </ul>
+                    </div>
+                    <button id="submit" class="dark-mario-button">Submit</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hangman Section -->
+        <section id="hangman" class="section">
+            <div class="container">
+                <h2 class="dark-mario-title">Hangman: Tool Shadows</h2>
+                <canvas id="hangman-canvas" width="400" height="300"></canvas>
+                <p id="word-display">_ _ _ _ _</p>
+                <input type="text" id="guess-input" maxlength="1" placeholder="Guess a letter">
+                <button onclick="makeGuess()" class="dark-mario-button">Guess</button>
+                <p id="feedback"></p>
+                <button onclick="startHangman()" class="dark-mario-button">New Game</button>
+            </div>
+        </section>
+
+        <!-- Lesson Section -->
+        <section id="lesson" class="section">
+            <div class="container">
+                <h2 class="dark-mario-title">Interactive Lessons</h2>
+                <p class="dark-mario-text">Here you can find detailed lessons on computer lab tools. Select a tool from the home page to view its lesson.</p>
+                <!-- Add more lesson content here as needed -->
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history" class="section">
+            <div class="container">
+                <h2 class="dark-mario-title">Your Quest History</h2>
+                <h4>Quiz Scores:</h4>
+                <p id="quiz-history">No quiz scores yet.</p>
+                <h4>Lessons Read:</h4>
+                <ul id="lessons-history">
+                    <li>No lessons read yet.</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- User Info Pop-up -->
+    <div id="user-popup" class="modal">
+        <div class="modal-content">
+            <h3>Enter Your Info to Begin the Quest</h3>
+            <form id="user-form">
+                <label>Name: <input type="text" id="user-name" required></label><br>
+                <label>Strand: <input type="text" id="user-strand" required></label><br>
+                <label>Grade: <input type="text" id="user-grade" required></label><br>
+                <label>Section: <input type="text" id="user-section" required></label><br>
+                <button type="submit" class="dark-mario-button">Start</button>
+            </form>
+        </div>
+    </div>
+
+    
+    <!-- Score Popup -->
+    <div id="score-popup" class="modal">
+        <div class="modal-content">
+            <div id="popup-content"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
